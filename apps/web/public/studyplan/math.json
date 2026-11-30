@@ -1,7 +1,7 @@
 {
   "title": "数学算法（数论/组合/概率期望/博弈/计算几何/随机算法）",
   "src": "https://leetcode.cn/circle/discuss/IYT3ss/",
-  "last_update": "2026-09-13",
+  "last_update": "2026-11-27",
   "children": [
     {
       "id": "s1",
@@ -117,6 +117,14 @@
               "isPremium": false
             },
             {
+              "id": "4079",
+              "title": "选择质数子集 I",
+              "slug": "prime-subset-selection-i",
+              "src": "https://leetcode.cn/problems/prime-subset-selection-i/",
+              "score": 1468,
+              "isPremium": false
+            },
+            {
               "id": "2761",
               "title": "和等于目标值的质数对",
               "slug": "prime-pairs-with-target-sum",
@@ -158,7 +166,7 @@
             }
           ],
           "children": [],
-          "summary": "模板（埃氏筛）：\n\n```py [sol-Python3]\n# 时间复杂度 O(MX * log log MX)\nMX = 1_000_001\nis_prime = [False] * 2 + [True] * (MX - 2)  # 0 和 1 不是质数\nprimes = []\nfor i in range(2, MX):\n    if is_prime[i]:\n        primes.append(i)\n        for j in range(i * i, MX, i):\n            is_prime[j] = False  # j 是质数 i 的倍数\n```\n\n```java [sol-Java]\n// 时间复杂度 O(MX * log log MX)\nclass Solution {\n    private static final int MX = 1_000_001;\n    private static final boolean[] isPrime = new boolean[MX];\n    private static final List<Integer> primes = new ArrayList<>();\n    private static boolean initialized = false;\n\n    // 这样写比 static block 快\n    public Solution() {\n        if (initialized) {\n            return;\n        }\n        initialized = true;\n\n        Arrays.fill(isPrime, true);\n        isPrime[0] = isPrime[1] = false; // 0 和 1 不是质数\n        for (int i = 2; i < MX; i++) {\n            if (isPrime[i]) {\n                primes.add(i);\n                for (long j = (long) i * i; j < MX; j += i) {\n                    isPrime[(int) j] = false; // j 是质数 i 的倍数\n                }\n            }\n        }\n    }\n\n    public int solve(int[] nums) {\n        \n    }\n}\n```\n\n```cpp [sol-C++]\n// 时间复杂度 O(MX * log log MX)\nconstexpr int MX = 1'000'001;\nbool is_prime[MX];\nvector<int> primes;\n\nauto init = [] {\n    ranges::fill(is_prime, true);\n    is_prime[0] = is_prime[1] = false; // 0 和 1 不是质数\n    for (int i = 2; i < MX; i++) {\n        if (is_prime[i]) {\n            primes.push_back(i);\n            for (long long j = 1LL * i * i; j < MX; j += i) {\n                is_prime[j] = false; // j 是质数 i 的倍数\n            }\n        }\n    }\n    return 0;\n}();\n```\n\n```go [sol-Go]\n// 时间复杂度 O(mx * log log mx)\nconst mx = 1_000_001\n\nvar np = [mx]bool{true, true} // 0 和 1 不是质数\nvar primes []int\n\nfunc init() {\n    for i := 2; i < mx; i++ {\n        if !np[i] {\n            primes = append(primes, i)\n            for j := i * i; j < mx; j += i {\n                np[j] = true\n            }\n        }\n    }\n}\n```"
+          "summary": "要找出 $n$ 以内的所有质数，有一个古老的**埃拉托斯特尼筛法**（Sieve of Eratosthenes），其流程如下：\n\n1. 首先，$2$ 是质数，那么 $2$ 的倍数 $4,6,8,10,\\ldots$ 都不是质数，划去。\n2. 寻找下一个没被划去的数，即为下一个质数（$3$）。重复第一步，划去 $3$ 的倍数 $6,9,12,\\ldots$\n3. 重复上述过程，即可得到 $n$ 以内的所有质数。\n\n小优化：由于小于 $p^2$ 的合数已经被小于 $p$ 的质数划去，所以枚举 $p$ 的倍数时，可以直接从 $p^2$ 开始枚举。\n\n这个算法的时间复杂度为 $\\mathcal{O}(n\\log\\log n)$，证明见 [埃氏筛的时间复杂度：质数倒数和的上界](https://zhuanlan.zhihu.com/p/2109619725890237017)。\n\n模板（埃氏筛）：\n\n```py [sol-Python3]\n# 时间复杂度 O(MX * log log MX)\nMX = 1_000_001\nis_prime = [False] * 2 + [True] * (MX - 2)  # 0 和 1 不是质数\nprimes = []\nfor i in range(2, MX):\n    if is_prime[i]:\n        primes.append(i)\n        for j in range(i * i, MX, i):\n            is_prime[j] = False  # j 是质数 i 的倍数\n```\n\n```java [sol-Java]\n// 时间复杂度 O(MX * log log MX)\nclass Solution {\n    private static final int MX = 1_000_001;\n    private static final boolean[] isPrime = new boolean[MX];\n    private static final List<Integer> primes = new ArrayList<>();\n    private static boolean initialized = false;\n\n    // 这样写比 static block 快\n    public Solution() {\n        if (initialized) {\n            return;\n        }\n        initialized = true;\n\n        Arrays.fill(isPrime, true);\n        isPrime[0] = isPrime[1] = false; // 0 和 1 不是质数\n        for (int i = 2; i < MX; i++) {\n            if (isPrime[i]) {\n                primes.add(i);\n                for (long j = (long) i * i; j < MX; j += i) {\n                    isPrime[(int) j] = false; // j 是质数 i 的倍数\n                }\n            }\n        }\n    }\n\n    public int solve(int[] nums) {\n        \n    }\n}\n```\n\n```cpp [sol-C++]\n// 时间复杂度 O(MX * log log MX)\nconstexpr int MX = 1'000'001;\nbool is_prime[MX];\nvector<int> primes;\n\nauto init = [] {\n    ranges::fill(is_prime, true);\n    is_prime[0] = is_prime[1] = false; // 0 和 1 不是质数\n    for (int i = 2; i < MX; i++) {\n        if (is_prime[i]) {\n            primes.push_back(i);\n            for (long long j = 1LL * i * i; j < MX; j += i) {\n                is_prime[j] = false; // j 是质数 i 的倍数\n            }\n        }\n    }\n    return 0;\n}();\n```\n\n```go [sol-Go]\n// 时间复杂度 O(mx * log log mx)\nconst mx = 1_000_001\n\nvar np = [mx]bool{true, true} // 0 和 1 不是质数\nvar primes []int\n\nfunc init() {\n    for i := 2; i < mx; i++ {\n        if !np[i] {\n            primes = append(primes, i)\n            for j := i * i; j < mx; j += i {\n                np[j] = true\n            }\n        }\n    }\n}\n```"
         },
         {
           "id": "s1-3",
@@ -289,7 +297,7 @@
             }
           ],
           "children": [],
-          "summary": "**模板一**：预处理每个数的所有不同质因子。原理同埃氏筛。\n\n```py [sol-Python3]\nMX = 1_000_001  # **根据题目数据范围修改**\nprime_factors = [[] for _ in range(MX)]\nfor i in range(2, MX):\n    if not prime_factors[i]:  # i 是质数\n        for j in range(i, MX, i):  # i 的倍数 j 有质因子 i\n            prime_factors[j].append(i)\n```\n\n```java [sol-Java]\nclass Solution {\n    private static final int MX = 1_000_001; // **根据题目数据范围修改**\n    private static final List<Integer>[] primeFactors = new ArrayList[MX];\n    private static boolean initialized = false;\n\n    // 这样写比 static block 快\n    public Solution() {\n        if (initialized) {\n            return;\n        }\n        initialized = true;\n\n        Arrays.setAll(primeFactors, _ -> new ArrayList<>());\n        for (int i = 2; i < MX; i++) {\n            if (primeFactors[i].isEmpty()) { // i 是质数\n                for (int j = i; j < MX; j += i) { // i 的倍数 j 有质因子 i\n                    primeFactors[j].add(i);\n                }\n            }\n        }\n    }\n\n    public int solve(int[] nums) {\n        \n    }\n}\n```\n\n```cpp [sol-C++]\nconstexpr int MX = 1'000'001; // **根据题目数据范围修改**\nvector<int> prime_factors[MX];\n\nint init = [] {\n    for (int i = 2; i < MX; i++) {\n        if (prime_factors[i].empty()) { // i 是质数\n            for (int j = i; j < MX; j += i) { // i 的倍数 j 有质因子 i\n                prime_factors[j].push_back(i);\n            }\n        }\n    }\n    return 0;\n}();\n```\n\n```go [sol-Go]\nconst mx = 1_000_001 // **根据题目数据范围修改**\n\nvar primeFactors = [mx][]int{}\n\nfunc init() {\n\tfor i := 2; i < mx; i++ {\n\t\tif primeFactors[i] == nil { // i 是质数\n\t\t\tfor j := i; j < mx; j += i { // i 的倍数 j 有质因子 i\n\t\t\t\tprimeFactors[j] = append(primeFactors[j], i)\n\t\t\t}\n\t\t}\n\t}\n}\n```\n\n**模板二**：预处理 $x$ 的最小质因子 $\\text{LPF}(x)$，从而做到 $\\mathcal{O}(\\log x)$ 分解 $x$，求出 $x$ 的质因子及其出现次数。\n\n```py [sol-Python3]\nMX = 1_000_001  # **根据题目数据范围修改**\nlpf = [0] * MX\nfor i in range(2, MX):\n    if lpf[i] == 0:  # i 是质数\n        for j in range(i, MX, i):\n            if lpf[j] == 0:  # 首次访问 j\n                lpf[j] = i\n\n# 质因数分解\n# 例如 prime_factorization(45) = [(3, 2), (5, 1)]，表示 45 = 3**2 * 5**1\n# 时间复杂度 O(log x)\ndef prime_factorization(x: int) -> list[tuple[int, int]]:\n    res = []\n    while x > 1:\n        p = lpf[x]\n        e = 1\n        x //= p\n        while x % p == 0:\n            e += 1\n            x //= p\n        res.append((p, e))\n    return res\n```\n\n```java [sol-Java]\nclass Solution {\n    private static final int MX = 1_000_001; // **根据题目数据范围修改**\n    private static final int[] lpf = new int[MX];\n    private static boolean initialized = false;\n\n    // 这样写比 static block 快\n    public Solution() {\n        if (initialized) {\n            return;\n        }\n        initialized = true;\n\n        for (int i = 2; i < MX; i++) {\n            if (lpf[i] == 0) { // i 是质数\n                for (int j = i; j < MX; j += i) {\n                    if (lpf[j] == 0) { // 首次访问 j\n                        lpf[j] = i;\n                    }\n                }\n            }\n        }\n    }\n\n    // 质因数分解\n    // 例如 primeFactorization(45) = [[3, 2], [5, 1]]，表示 45 = 3^2 * 5^1\n    // 时间复杂度 O(log x)\n    private List<int[]> primeFactorization(int x) {\n        List<int[]> res = new ArrayList<>();\n        while (x > 1) {\n            int p = lpf[x];\n            int e = 1;\n            for (x /= p; x % p == 0; x /= p) {\n                e++;\n            }\n            res.add(new int[]{p, e});\n        }\n        return res;\n    }\n\n    public int solve(int[] nums) {\n        \n    }\n}\n```\n\n```cpp [sol-C++]\nconstexpr int MX = 1'000'001; // **根据题目数据范围修改**\nint lpf[MX];\n\nint init = [] {\n    for (int i = 2; i < MX; i++) {\n        if (lpf[i] == 0) { // i 是质数\n            for (int j = i; j < MX; j += i) {\n                if (lpf[j] == 0) { // 首次访问 j\n                    lpf[j] = i;\n                }\n            }\n        }\n    }\n    return 0;\n}();\n\n// 质因数分解\n// 例如 prime_factorization(45) = {{3, 2}, {5, 1}}，表示 45 = 3^2 * 5^1\n// 时间复杂度 O(log x)\nvector<pair<int, int>> prime_factorization(int x) {\n    vector<pair<int, int>> res;\n    while (x > 1) {\n        int p = lpf[x];\n        int e = 1;\n        for (x /= p; x % p == 0; x /= p) {\n            e++;\n        }\n        res.emplace_back(p, e);\n    }\n    return res;\n}\n```\n\n```go [sol-Go]\nconst mx = 1_000_001 // **根据题目数据范围修改**\n\nvar lpf = [mx]int{}\n\nfunc init() {\n\tfor i := 2; i < mx; i++ {\n\t\tif lpf[i] == 0 { // i 是质数\n\t\t\tfor j := i; j < mx; j += i {\n\t\t\t\tif lpf[j] == 0 { // 首次访问 j\n\t\t\t\t\tlpf[j] = i\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n\n// 质因数分解\n// 例如 primeFactorization(45) = [[3, 2], [5, 1]]，表示 45 = 3^2 * 5^1\n// 时间复杂度 O(log x)\nfunc primeFactorization(x int) (res [][2]int) {\n\tfor x > 1 {\n\t\tp := lpf[x]\n\t\te := 1\n\t\tfor x /= p; x%p == 0; x /= p {\n\t\t\te++\n\t\t}\n\t\tres = append(res, [2]int{p, e})\n\t}\n\treturn\n}\n```"
+          "summary": "**模板一**：预处理每个数的所有不同质因子。原理同埃氏筛。\n\n```py [sol-Python3]\nMX = 1_000_001  # **根据题目数据范围修改**\nprime_factors = [[] for _ in range(MX)]\nfor i in range(2, MX):\n    if not prime_factors[i]:  # i 是质数\n        for j in range(i, MX, i):  # i 的倍数 j 有质因子 i\n            prime_factors[j].append(i)\n```\n\n```java [sol-Java]\nclass Solution {\n    private static final int MX = 1_000_001; // **根据题目数据范围修改**\n    private static final List<Integer>[] primeFactors = new ArrayList[MX];\n    private static boolean initialized = false;\n\n    // 这样写比 static block 快\n    public Solution() {\n        if (initialized) {\n            return;\n        }\n        initialized = true;\n\n        Arrays.setAll(primeFactors, _ -> new ArrayList<>());\n        for (int i = 2; i < MX; i++) {\n            if (primeFactors[i].isEmpty()) { // i 是质数\n                for (int j = i; j < MX; j += i) { // i 的倍数 j 有质因子 i\n                    primeFactors[j].add(i);\n                }\n            }\n        }\n    }\n\n    public int solve(int[] nums) {\n        \n    }\n}\n```\n\n```cpp [sol-C++]\nconstexpr int MX = 1'000'001; // **根据题目数据范围修改**\nvector<int> prime_factors[MX];\n\nint init = [] {\n    for (int i = 2; i < MX; i++) {\n        if (prime_factors[i].empty()) { // i 是质数\n            for (int j = i; j < MX; j += i) { // i 的倍数 j 有质因子 i\n                prime_factors[j].push_back(i);\n            }\n        }\n    }\n    return 0;\n}();\n```\n\n```go [sol-Go]\nconst mx = 1_000_001 // **根据题目数据范围修改**\n\nvar primeFactors = [mx][]int{}\n\nfunc init() {\n\tfor i := 2; i < mx; i++ {\n\t\tif primeFactors[i] == nil { // i 是质数\n\t\t\tfor j := i; j < mx; j += i { // i 的倍数 j 有质因子 i\n\t\t\t\tprimeFactors[j] = append(primeFactors[j], i)\n\t\t\t}\n\t\t}\n\t}\n}\n```\n\n**模板二**：预处理每个数的最小质因子（Smallest Prime Factor，SPF），从而做到 $\\mathcal{O}(\\log x)$ 分解整数 $x$，求出 $x$ 的质因子及其出现次数。\n\n```py [sol-Python3]\nMX = 1_000_001  # **根据题目数据范围修改**\nspf = [0] * MX\nfor i in range(2, MX):\n    if spf[i] == 0:  # i 是质数\n        for j in range(i, MX, i):\n            if spf[j] == 0:  # 首次访问 j\n                spf[j] = i\n\n# 质因数分解\n# 例如 prime_factorization(45) = [(3, 2), (5, 1)]，表示 45 = 3**2 * 5**1\n# 时间复杂度 O(log x)\ndef prime_factorization(x: int) -> list[tuple[int, int]]:\n    res = []\n    while x > 1:\n        p = spf[x]\n        e = 1\n        x //= p\n        while x % p == 0:\n            e += 1\n            x //= p\n        res.append((p, e))\n    return res\n```\n\n```java [sol-Java]\nclass Solution {\n    private static final int MX = 1_000_001; // **根据题目数据范围修改**\n    private static final int[] spf = new int[MX];\n    private static boolean initialized = false;\n\n    // 这样写比 static block 快\n    public Solution() {\n        if (initialized) {\n            return;\n        }\n        initialized = true;\n\n        for (int i = 2; i < MX; i++) {\n            if (spf[i] == 0) { // i 是质数\n                for (int j = i; j < MX; j += i) {\n                    if (spf[j] == 0) { // 首次访问 j\n                        spf[j] = i;\n                    }\n                }\n            }\n        }\n    }\n\n    // 质因数分解\n    // 例如 primeFactorization(45) = [[3, 2], [5, 1]]，表示 45 = 3^2 * 5^1\n    // 时间复杂度 O(log x)\n    private List<int[]> primeFactorization(int x) {\n        List<int[]> res = new ArrayList<>();\n        while (x > 1) {\n            int p = spf[x];\n            int e = 1;\n            for (x /= p; x % p == 0; x /= p) {\n                e++;\n            }\n            res.add(new int[]{p, e});\n        }\n        return res;\n    }\n\n    public int solve(int[] nums) {\n        \n    }\n}\n```\n\n```cpp [sol-C++]\nconstexpr int MX = 1'000'001; // **根据题目数据范围修改**\nint spf[MX];\n\nint init = [] {\n    for (int i = 2; i < MX; i++) {\n        if (spf[i] == 0) { // i 是质数\n            for (int j = i; j < MX; j += i) {\n                if (spf[j] == 0) { // 首次访问 j\n                    spf[j] = i;\n                }\n            }\n        }\n    }\n    return 0;\n}();\n\n// 质因数分解\n// 例如 prime_factorization(45) = {{3, 2}, {5, 1}}，表示 45 = 3^2 * 5^1\n// 时间复杂度 O(log x)\nvector<pair<int, int>> prime_factorization(int x) {\n    vector<pair<int, int>> res;\n    while (x > 1) {\n        int p = spf[x];\n        int e = 1;\n        for (x /= p; x % p == 0; x /= p) {\n            e++;\n        }\n        res.emplace_back(p, e);\n    }\n    return res;\n}\n```\n\n```go [sol-Go]\nconst mx = 1_000_001 // **根据题目数据范围修改**\n\nvar spf = [mx]int{}\n\nfunc init() {\n\tfor i := 2; i < mx; i++ {\n\t\tif spf[i] == 0 { // i 是质数\n\t\t\tfor j := i; j < mx; j += i {\n\t\t\t\tif spf[j] == 0 { // 首次访问 j\n\t\t\t\t\tspf[j] = i\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n\n// 质因数分解\n// 例如 primeFactorization(45) = [[3, 2], [5, 1]]，表示 45 = 3^2 * 5^1\n// 时间复杂度 O(log x)\nfunc primeFactorization(x int) (res [][2]int) {\n\tfor x > 1 {\n\t\tp := spf[x]\n\t\te := 1\n\t\tfor x /= p; x%p == 0; x /= p {\n\t\t\te++\n\t\t}\n\t\tres = append(res, [2]int{p, e})\n\t}\n\treturn\n}\n```"
         },
         {
           "id": "s1-4",
@@ -539,6 +547,14 @@
               "isPremium": false
             },
             {
+              "id": "4098",
+              "title": "最小化 GCD 连通数组的最大值",
+              "slug": "minimize-the-maximum-value-of-gcd-connected-array",
+              "src": "https://leetcode.cn/problems/minimize-the-maximum-value-of-gcd-connected-array/",
+              "score": 1729,
+              "isPremium": false
+            },
+            {
               "id": "2654",
               "title": "使数组所有元素变成 1 的最少操作次数",
               "slug": "minimum-number-of-operations-to-make-all-array-elements-equal-to-1",
@@ -780,6 +796,14 @@
           "id": "s1-9",
           "title": "§1.9 同余",
           "problems": [
+            {
+              "id": "4076",
+              "title": "最长有韧性的子数组 II",
+              "slug": "longest-resilient-subarray-ii",
+              "src": "https://leetcode.cn/problems/longest-resilient-subarray-ii/",
+              "score": 1721,
+              "isPremium": false
+            },
             {
               "id": "2453",
               "title": "摧毁一系列目标",
@@ -1241,14 +1265,6 @@
               "note": "类似 3519 题"
             },
             {
-              "id": "1569",
-              "title": "将子数组重新排序得到同一个二叉搜索树的方案数",
-              "slug": "number-of-ways-to-reorder-array-to-get-same-bst",
-              "src": "https://leetcode.cn/problems/number-of-ways-to-reorder-array-to-get-same-bst/",
-              "score": 2288,
-              "isPremium": false
-            },
-            {
               "id": "3405",
               "title": "统计恰好有 K 个相等相邻元素的数组数目",
               "slug": "count-the-number-of-arrays-with-k-matching-adjacent-elements",
@@ -1316,6 +1332,15 @@
               "score": 2486,
               "isPremium": false,
               "note": "拓扑序方案数"
+            },
+            {
+              "id": "1569",
+              "title": "将子数组重新排序得到同一个二叉搜索树的方案数",
+              "slug": "number-of-ways-to-reorder-array-to-get-same-bst",
+              "src": "https://leetcode.cn/problems/number-of-ways-to-reorder-array-to-get-same-bst/",
+              "score": null,
+              "isPremium": false,
+              "note": "做到 $\\mathcal{O}(n)$"
             },
             {
               "id": "1735",
@@ -1632,7 +1657,7 @@
     },
     {
       "id": "s3",
-      "title": "三、概率期望",
+      "title": "三、概率与期望",
       "problems": [
         {
           "id": "1227",
@@ -1765,30 +1790,6 @@
           "isPremium": false
         },
         {
-          "id": "486",
-          "title": "预测赢家",
-          "slug": "predict-the-winner",
-          "src": "https://leetcode.cn/problems/predict-the-winner/",
-          "score": null,
-          "isPremium": false
-        },
-        {
-          "id": "1510",
-          "title": "石子游戏 IV",
-          "slug": "stone-game-iv",
-          "src": "https://leetcode.cn/problems/stone-game-iv/",
-          "score": 1787,
-          "isPremium": false
-        },
-        {
-          "id": "1690",
-          "title": "石子游戏 VII",
-          "slug": "stone-game-vii",
-          "src": "https://leetcode.cn/problems/stone-game-vii/",
-          "score": 1951,
-          "isPremium": false
-        },
-        {
           "id": "1686",
           "title": "石子游戏 VI",
           "slug": "stone-game-vi",
@@ -1802,38 +1803,6 @@
           "slug": "sum-game",
           "src": "https://leetcode.cn/problems/sum-game/",
           "score": 2005,
-          "isPremium": false
-        },
-        {
-          "id": "1406",
-          "title": "石子游戏 III",
-          "slug": "stone-game-iii",
-          "src": "https://leetcode.cn/problems/stone-game-iii/",
-          "score": 2027,
-          "isPremium": false
-        },
-        {
-          "id": "1140",
-          "title": "石子游戏 II",
-          "slug": "stone-game-ii",
-          "src": "https://leetcode.cn/problems/stone-game-ii/",
-          "score": 2035,
-          "isPremium": false
-        },
-        {
-          "id": "1563",
-          "title": "石子游戏 V",
-          "slug": "stone-game-v",
-          "src": "https://leetcode.cn/problems/stone-game-v/",
-          "score": 2087,
-          "isPremium": false
-        },
-        {
-          "id": "464",
-          "title": "我能赢吗",
-          "slug": "can-i-win",
-          "src": "https://leetcode.cn/problems/can-i-win/",
-          "score": null,
           "isPremium": false
         },
         {
@@ -1853,45 +1822,12 @@
           "isPremium": false
         },
         {
-          "id": "1872",
-          "title": "石子游戏 VIII",
-          "slug": "stone-game-viii",
-          "src": "https://leetcode.cn/problems/stone-game-viii/",
-          "score": 2440,
-          "isPremium": false
-        },
-        {
-          "id": "913",
-          "title": "猫和老鼠",
-          "slug": "cat-and-mouse",
-          "src": "https://leetcode.cn/problems/cat-and-mouse/",
-          "score": null,
-          "isPremium": false,
-          "note": "实际约 2800"
-        },
-        {
-          "id": "1728",
-          "title": "猫和老鼠 II",
-          "slug": "cat-and-mouse-ii",
-          "src": "https://leetcode.cn/problems/cat-and-mouse-ii/",
-          "score": 2849,
-          "isPremium": false
-        },
-        {
           "id": "LCP 48",
           "title": "无限棋局",
           "slug": "fsa7oZ",
           "src": "https://leetcode.cn/problems/fsa7oZ/",
           "score": null,
           "isPremium": false
-        },
-        {
-          "id": "294",
-          "title": "翻转游戏 II",
-          "slug": "flip-game-ii",
-          "src": "https://leetcode.cn/problems/flip-game-ii/",
-          "score": null,
-          "isPremium": true
         },
         {
           "id": "1908",
@@ -1918,7 +1854,8 @@
           "isPremium": true
         }
       ],
-      "children": []
+      "children": [],
+      "summary": "要用 DP 解决的博弈题目见 [动态规划题单](https://leetcode.cn/discuss/post/3581838/fen-xiang-gun-ti-dan-dong-tai-gui-hua-ru-007o/) 的「**十四、博弈 DP**」。"
     },
     {
       "id": "s5",
@@ -2380,6 +2317,14 @@
               "isPremium": false
             },
             {
+              "id": "4053",
+              "title": "使每个元素变为回文数的最少操作次数",
+              "slug": "minimum-operations-to-make-every-element-palindromic",
+              "src": "https://leetcode.cn/problems/minimum-operations-to-make-every-element-palindromic/",
+              "score": 2114,
+              "isPremium": false
+            },
+            {
               "id": "2967",
               "title": "使数组成为等数数组的最小代价",
               "slug": "minimum-cost-to-make-array-equalindromic",
@@ -2445,7 +2390,7 @@
             }
           ],
           "children": [],
-          "summary": "从小到大枚举回文数的模板（从 $1$ 开始枚举）：\n\n```py [sol-Python3]\ndef gen_palindrome() -> Iterator[int]:\n    base = 1\n    while True:\n        # 生成奇数长度回文数，例如 base = 10，生成的范围是 101 ~ 999\n        for i in range(base, base * 10):\n            s = str(i)\n            x = int(s + s[::-1][1:])\n            yield x\n\n        # 生成偶数长度回文数，例如 base = 10，生成的范围是 1001 ~ 9999\n        for i in range(base, base * 10):\n            s = str(i)\n            x = int(s + s[::-1])\n            yield x\n\n        base *= 10\n\nfor x in gen_palindrome():\n    if x > 10 ** 9:  # 根据题目调整\n        break\n    # 处理 x 的逻辑写下面\n    print(x)\n```\n\n```java [sol-Java]\nclass Solution {\n    private static final long MX = 10_000_000_000L; // 根据题目调整\n    private static final List<Long> palindromes = new ArrayList<>();\n    private static boolean initialized = false;\n\n    // 这样写比 static block 快\n    public Solution() {\n        if (initialized) {\n            return;\n        }\n        initialized = true;\n\n        // 预处理 [1, MX] 中的回文数\n        for (int base = 1; ; base *= 10) {\n            // 生成奇数长度回文数，例如 base = 10，生成的范围是 101 ~ 999\n            for (int i = base; i < base * 10; i++) {\n                long x = i;\n                for (int t = i / 10; t > 0; t /= 10) {\n                    x = x * 10 + t % 10;\n                }\n                if (x > MX) {\n                    return;\n                }\n                palindromes.add(x);\n            }\n\n            // 生成偶数长度回文数，例如 base = 10，生成的范围是 1001 ~ 9999\n            for (int i = base; i < base * 10; i++) {\n                long x = i;\n                for (int t = i; t > 0; t /= 10) {\n                    x = x * 10 + t % 10;\n                }\n                if (x > MX) {\n                    return;\n                }\n                palindromes.add(x);\n            }\n        }\n    }\n\n    public int solve(int n) {\n        \n    }\n}\n```\n\n```cpp [sol-C++]\nconst long long MX = 10'000'000'000LL; // 根据题目调整\nvector<long long> palindromes;\n\n// 预处理 [1, MX] 中的回文数\nauto init = []() {\n    for (int base = 1; ; base *= 10) {\n        // 生成奇数长度回文数，例如 base = 10，生成的范围是 101 ~ 999\n        for (int i = base; i < base * 10; i++) {\n            long long x = i;\n            for (int t = i / 10; t > 0; t /= 10) {\n                x = x * 10 + t % 10;\n            }\n            if (x > MX) {\n                return 0;\n            }\n            palindromes.push_back(x);\n        }\n\n        // 生成偶数长度回文数，例如 base = 10，生成的范围是 1001 ~ 9999\n        for (int i = base; i < base * 10; i++) {\n            long long x = i;\n            for (int t = i; t > 0; t /= 10) {\n                x = x * 10 + t % 10;\n            }\n            if (x > MX) {\n                return 0;\n            }\n            palindromes.push_back(x);\n        }\n    }\n}();\n```\n\n```go [sol-Go]\nconst mx = 10_000_000_000 // 根据题目调整\n\nvar palindromes []int\n\n// 预处理 [1, mx] 中的回文数\nfunc init() {\n    for base := 1; ; base *= 10 {\n        // 生成奇数长度回文数，例如 base = 10，生成的范围是 101 ~ 999\n        for i := base; i < base*10; i++ {\n            x := i\n            for t := i / 10; t > 0; t /= 10 {\n                x = x*10 + t%10\n            }\n            if x > mx {\n                return\n            }\n            palindromes = append(palindromes, x)\n        }\n\n        // 生成偶数长度回文数，例如 base = 10，生成的范围是 1001 ~ 9999\n        for i := base; i < base*10; i++ {\n            x := i\n            for t := i; t > 0; t /= 10 {\n                x = x*10 + t%10\n            }\n            if x > mx {\n                return\n            }\n            palindromes = append(palindromes, x)\n        }\n    }\n}\n```"
+          "summary": "从小到大枚举回文数的模板（从 $1$ 开始枚举）：\n\n```py [sol-Python3]\ndef gen_palindrome() -> Iterator[int]:\n    base = 1\n    while True:\n        # 生成奇数长度回文数，例如 base = 10，生成的范围是 101 ~ 999\n        for i in range(base, base * 10):\n            s = str(i)\n            x = int(s + s[::-1][1:])  # 去掉 i 的最低位，反转，拼在 i 的右边\n            yield x\n\n        # 生成偶数长度回文数，例如 base = 10，生成的范围是 1001 ~ 9999\n        for i in range(base, base * 10):\n            s = str(i)\n            x = int(s + s[::-1])  # 反转 i，拼在 i 的右边\n            yield x\n\n        base *= 10\n\nfor x in gen_palindrome():\n    if x > 10 ** 9:  # 根据题目调整\n        break\n    # 处理 x 的逻辑写下面\n    print(x)\n```\n\n```java [sol-Java]\nclass Solution {\n    private static final long MX = 10_000_000_000L; // 根据题目调整\n    private static final List<Long> palindromes = new ArrayList<>();\n    private static boolean initialized = false;\n\n    // 这样写比 static block 快\n    public Solution() {\n        if (initialized) {\n            return;\n        }\n        initialized = true;\n\n        // 预处理 [1, MX] 中的回文数\n        for (int base = 1; ; base *= 10) {\n            // 生成奇数长度回文数，例如 base = 10，生成的范围是 101 ~ 999\n            for (int i = base; i < base * 10; i++) {\n                // 去掉 i 的最低位，反转，拼在 i 的右边\n                long x = i;\n                for (int t = i / 10; t > 0; t /= 10) {\n                    x = x * 10 + t % 10;\n                }\n                if (x > MX) {\n                    return;\n                }\n                palindromes.add(x);\n            }\n\n            // 生成偶数长度回文数，例如 base = 10，生成的范围是 1001 ~ 9999\n            for (int i = base; i < base * 10; i++) {\n                // 反转 i，拼在 i 的右边\n                long x = i;\n                for (int t = i; t > 0; t /= 10) {\n                    x = x * 10 + t % 10;\n                }\n                if (x > MX) {\n                    return;\n                }\n                palindromes.add(x);\n            }\n        }\n    }\n\n    public int solve(int n) {\n        \n    }\n}\n```\n\n```cpp [sol-C++]\nconst long long MX = 10'000'000'000LL; // 根据题目调整\nvector<long long> palindromes;\n\n// 预处理 [1, MX] 中的回文数\nauto init = []() {\n    for (int base = 1; ; base *= 10) {\n        // 生成奇数长度回文数，例如 base = 10，生成的范围是 101 ~ 999\n        for (int i = base; i < base * 10; i++) {\n            // 去掉 i 的最低位，反转，拼在 i 的右边\n            long long x = i;\n            for (int t = i / 10; t > 0; t /= 10) {\n                x = x * 10 + t % 10;\n            }\n            if (x > MX) {\n                return 0;\n            }\n            palindromes.push_back(x);\n        }\n\n        // 生成偶数长度回文数，例如 base = 10，生成的范围是 1001 ~ 9999\n        for (int i = base; i < base * 10; i++) {\n            // 反转 i，拼在 i 的右边\n            long long x = i;\n            for (int t = i; t > 0; t /= 10) {\n                x = x * 10 + t % 10;\n            }\n            if (x > MX) {\n                return 0;\n            }\n            palindromes.push_back(x);\n        }\n    }\n}();\n```\n\n```go [sol-Go]\nconst mx = 10_000_000_000 // 根据题目调整\n\nvar palindromes []int\n\n// 预处理 [1, mx] 中的回文数\nfunc init() {\n    for base := 1; ; base *= 10 {\n        // 生成奇数长度回文数，例如 base = 10，生成的范围是 101 ~ 999\n        for i := base; i < base*10; i++ {\n            // 去掉 i 的最低位，反转，拼在 i 的右边\n            x := i\n            for t := i / 10; t > 0; t /= 10 {\n                x = x*10 + t%10\n            }\n            if x > mx {\n                return\n            }\n            palindromes = append(palindromes, x)\n        }\n\n        // 生成偶数长度回文数，例如 base = 10，生成的范围是 1001 ~ 9999\n        for i := base; i < base*10; i++ {\n            // 反转 i，拼在 i 的右边\n            x := i\n            for t := i; t > 0; t /= 10 {\n                x = x*10 + t%10\n            }\n            if x > mx {\n                return\n            }\n            palindromes = append(palindromes, x)\n        }\n    }\n}\n```"
         },
         {
           "id": "s7-2",
@@ -2618,7 +2563,7 @@
             }
           ],
           "children": [],
-          "summary": "另见本题单的「**§2.6 生成函数**」。"
+          "summary": "另见本题单的「**§2.4 生成函数**」。"
         },
         {
           "id": "s7-5",
