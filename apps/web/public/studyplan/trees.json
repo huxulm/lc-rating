@@ -1,7 +1,7 @@
 {
   "title": "链表、二叉树与回溯（前后指针/快慢指针/DFS/BFS/直径/LCA/一般树）",
   "src": "https://leetcode.cn/circle/discuss/K0n2gO/",
-  "last_update": "2026-10-28",
+  "last_update": "2026-12-12",
   "children": [
     {
       "id": "s1",
@@ -957,6 +957,14 @@
               "isPremium": false
             },
             {
+              "id": "1026",
+              "title": "节点与其祖先之间的最大差值",
+              "slug": "maximum-difference-between-node-and-ancestor",
+              "src": "https://leetcode.cn/problems/maximum-difference-between-node-and-ancestor/",
+              "score": 1446,
+              "isPremium": false
+            },
+            {
               "id": "2265",
               "title": "统计值等于子树平均值的节点数",
               "slug": "count-nodes-equal-to-average-of-subtree",
@@ -965,13 +973,12 @@
               "isPremium": false
             },
             {
-              "id": "1026",
-              "title": "节点与其祖先之间的最大差值",
-              "slug": "maximum-difference-between-node-and-ancestor",
-              "src": "https://leetcode.cn/problems/maximum-difference-between-node-and-ancestor/",
-              "score": null,
-              "isPremium": false,
-              "note": "多种做法"
+              "id": "865",
+              "title": "具有所有最深节点的最小子树",
+              "slug": "smallest-subtree-with-all-the-deepest-nodes",
+              "src": "https://leetcode.cn/problems/smallest-subtree-with-all-the-deepest-nodes/",
+              "score": 1534,
+              "isPremium": false
             },
             {
               "id": "3319",
@@ -987,14 +994,6 @@
               "slug": "maximum-product-of-splitted-binary-tree",
               "src": "https://leetcode.cn/problems/maximum-product-of-splitted-binary-tree/",
               "score": 1675,
-              "isPremium": false
-            },
-            {
-              "id": "3965",
-              "title": "任务完成时间 I",
-              "slug": "finish-time-of-tasks-i",
-              "src": "https://leetcode.cn/problems/finish-time-of-tasks-i/",
-              "score": 1699,
               "isPremium": false
             },
             {
@@ -1175,15 +1174,6 @@
               "score": null,
               "isPremium": false,
               "note": "同 538 题"
-            },
-            {
-              "id": "865",
-              "title": "具有所有最深节点的最小子树",
-              "slug": "smallest-subtree-with-all-the-deepest-nodes",
-              "src": "https://leetcode.cn/problems/smallest-subtree-with-all-the-deepest-nodes/",
-              "score": 1534,
-              "isPremium": false,
-              "note": "也可以自底向上"
             },
             {
               "id": "1080",
@@ -2534,6 +2524,22 @@
               "isPremium": false
             },
             {
+              "id": "3965",
+              "title": "任务完成时间 I",
+              "slug": "finish-time-of-tasks-i",
+              "src": "https://leetcode.cn/problems/finish-time-of-tasks-i/",
+              "score": 1699,
+              "isPremium": false
+            },
+            {
+              "id": "4112",
+              "title": "将子树置零后的最大得分",
+              "slug": "maximize-score-after-zeroing-subtrees",
+              "src": "https://leetcode.cn/problems/maximize-score-after-zeroing-subtrees/",
+              "score": 1707,
+              "isPremium": false
+            },
+            {
               "id": "1519",
               "title": "子树中标签相同的节点数",
               "slug": "number-of-nodes-in-the-sub-tree-with-the-same-label",
@@ -3099,14 +3105,6 @@
               "isPremium": false
             },
             {
-              "id": "1774",
-              "title": "最接近目标价格的甜点成本",
-              "slug": "closest-dessert-cost",
-              "src": "https://leetcode.cn/problems/closest-dessert-cost/",
-              "score": 1702,
-              "isPremium": false
-            },
-            {
               "id": "2397",
               "title": "被列覆盖的最多行数",
               "slug": "maximum-rows-covered-by-columns",
@@ -3574,6 +3572,14 @@
               "slug": "word-search",
               "src": "https://leetcode.cn/problems/word-search/",
               "score": null,
+              "isPremium": false
+            },
+            {
+              "id": "1774",
+              "title": "最接近目标价格的甜点成本",
+              "slug": "closest-dessert-cost",
+              "src": "https://leetcode.cn/problems/closest-dessert-cost/",
+              "score": 1702,
               "isPremium": false
             },
             {
