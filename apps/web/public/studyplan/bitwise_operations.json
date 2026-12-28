@@ -1,7 +1,7 @@
 {
   "title": "位运算（基础/性质/拆位/试填/恒等式/思维）",
   "src": "https://leetcode.cn/circle/discuss/dHn9Vk/",
-  "last_update": "2026-09-12",
+  "last_update": "2026-12-27",
   "children": [
     {
       "id": "s1",
@@ -144,6 +144,14 @@
           "title": "位 1 的个数",
           "slug": "number-of-1-bits",
           "src": "https://leetcode.cn/problems/number-of-1-bits/",
+          "score": null,
+          "isPremium": false
+        },
+        {
+          "id": "4092",
+          "title": "二进制位得分",
+          "slug": "binary-digit-score",
+          "src": "https://leetcode.cn/problems/binary-digit-score/",
           "score": null,
           "isPremium": false
         },
@@ -532,16 +540,42 @@
               "isPremium": false
             },
             {
+              "id": "4091",
+              "title": "统计神奇子字符串对 II",
+              "slug": "count-magical-substring-pairs-ii",
+              "src": "https://leetcode.cn/problems/count-magical-substring-pairs-ii/",
+              "score": 2155,
+              "isPremium": false
+            },
+            {
               "id": "3878",
               "title": "统计好子数组",
               "slug": "count-good-subarrays",
               "src": "https://leetcode.cn/problems/count-good-subarrays/",
               "score": 2230,
+              "isPremium": false,
+              "note": "也有单调栈做法"
+            },
+            {
+              "id": "4114",
+              "title": "统计一致子数组数目 II",
+              "slug": "count-consistent-subarrays-ii",
+              "src": "https://leetcode.cn/problems/count-consistent-subarrays-ii/",
+              "score": null,
+              "isPremium": false,
+              "note": "同 3878 题"
+            },
+            {
+              "id": "4119",
+              "title": "有效整数中最少置位数目",
+              "slug": "minimum-set-bits-in-a-valid-integer",
+              "src": "https://leetcode.cn/problems/minimum-set-bits-in-a-valid-integer/",
+              "score": 2270,
               "isPremium": false
             }
           ],
           "children": [],
-          "summary": "[LogTrick 入门教程](https://zhuanlan.zhihu.com/p/1933215367158830792)，包含原地写法，以及额外维护一个列表的写法。\n\n如果你不熟悉原地去重算法，可以看 [26. 删除有序数组中的重复项](https://leetcode.cn/problems/remove-duplicates-from-sorted-array/)，[我的题解](https://leetcode.cn/problems/remove-duplicates-from-sorted-array/solutions/2807162/gen-zhao-wo-guo-yi-bian-shi-li-2ni-jiu-m-rvyk/)。\n\n模板：\n\n```py [sol-Python3]\n# 对于每个右端点 i，计算所有子数组的或值，打印这些或值的分布范围（子数组左端点范围）\n# 时间复杂度 O(nlogU)，其中 U = max(nums)\ndef logTrick(nums: List[int]) -> None:\n    or_left = []  # (子数组或值，最小左端点)\n    for i, x in enumerate(nums):\n        # 计算以 i 为右端点的子数组或值\n        for p in or_left:\n            p[0] |= x  # **根据题目修改**\n        # x 单独一个数作为子数组\n        or_left.append([x, i])\n\n        # 原地去重（相同或值只保留最左边的）\n        idx = 1\n        for j in range(1, len(or_left)):\n            if or_left[j][0] != or_left[j - 1][0]:\n                or_left[idx] = or_left[j]\n                idx += 1\n        del or_left[idx:]\n\n        print(i, x)\n        for k, (or_val, left) in enumerate(or_left):\n            right = or_left[k + 1][1] - 1 if k < len(or_left) - 1 else i\n            # 对于左端点在 [left, right]，右端点为 i 的子数组，OR 值都是 or_val\n            print(left, right, or_val)\n\nlogTrick([4, 2, 1, 5])\n```\n\n```java [sol-Java]\nclass Solution {\n    // 对于每个右端点 i，计算所有子数组的或值，打印这些或值的分布范围（子数组左端点范围）\n    // 时间复杂度 O(nlogU)，其中 U = max(nums)\n    public void logTrick(int[] nums) {\n        List<int[]> orLeft = new ArrayList<>(); // (子数组或值，最小左端点)\n        for (int i = 0; i < nums.length; i++) {\n            int x = nums[i];\n            // 计算以 i 为右端点的子数组或值\n            for (int[] p : orLeft) {\n                p[0] |= x; // **根据题目修改**\n            }\n            // x 单独一个数作为子数组\n            orLeft.add(new int[]{x, i});\n\n            // 原地去重（相同或值只保留最左边的）\n            int m = 1;\n            for (int j = 1; j < orLeft.size(); j++) {\n                if (orLeft.get(j)[0] != orLeft.get(j - 1)[0]) {\n                    orLeft.set(m++, orLeft.get(j));\n                }\n            }\n            orLeft.subList(m, orLeft.size()).clear();\n\n            System.out.println(i + \" \" + x);\n            for (int k = 0; k < m; k++) {\n                int orVal = orLeft.get(k)[0];\n                int left = orLeft.get(k)[1];\n                int right = k < m - 1 ? orLeft.get(k + 1)[1] - 1 : i;\n                // 对于左端点在 [left, right]，右端点为 i 的子数组，OR 值都是 orVal\n                System.out.println(left + \" \" + right + \" \" + orVal);\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        new Solution().logTrick(new int[]{4, 2, 1, 5});\n    }\n}\n```\n\n```cpp [sol-C++]\n// 对于每个右端点 i，计算所有子数组的或值，打印这些或值的分布范围（子数组左端点范围）\n// 时间复杂度 O(nlogU)，其中 U = max(nums)\nvoid logTrick(vector<int>& nums) {\n    vector<pair<int, int>> or_left; // (子数组或值，最小左端点)\n    for (int i = 0; i < nums.size(); i++) {\n        int x = nums[i];\n        // 计算以 i 为右端点的子数组或值\n        for (auto& [or_val, _] : or_left) {\n            or_val |= x; // **根据题目修改**\n        }\n        // x 单独一个数作为子数组\n        or_left.emplace_back(x, i);\n\n        // 原地去重（相同或值只保留最左边的）\n        int m = 1;\n        for (int j = 1; j < or_left.size(); j++) {\n            if (or_left[j].first != or_left[j - 1].first) {\n                or_left[m++] = or_left[j];\n            }\n        }\n        or_left.resize(m);\n\n        cout << i << \" \" << x << endl;\n        for (int k = 0; k < m; k++) {\n            auto [or_val, left] = or_left[k];\n            int right = k + 1 < m ? or_left[k + 1].second - 1 : i;\n            // 对于左端点在 [left, right]，右端点为 i 的子数组，OR 值都是 or_val\n            cout << left << \" \" << right << \" \" << or_val << endl;\n        }\n    }\n}\n\nint main() {\n    vector<int> nums = {4, 2, 1, 5};\n    logTrick(nums);\n    return 0;\n}\n```\n\n```go [sol-Go]\n// 对于每个右端点 i，计算所有子数组的或值，打印这些或值的分布范围（子数组左端点范围）\n// 时间复杂度 O(nlogU)，其中 U = max(nums)\nfunc logTrick(nums []int) {\n    type pair struct{ or, left int } // 子数组或值，最小左端点\n    orLeft := []pair{}\n    for i, x := range nums {\n        // 计算以 i 为右端点的子数组或值\n        for j := range orLeft {\n            orLeft[j].or |= x // **根据题目修改**\n        }\n        // x 单独一个数作为子数组\n        orLeft = append(orLeft, pair{x, i})\n\n        // 原地去重（相同或值只保留最左边的）\n        idx := 1\n        for j := 1; j < len(orLeft); j++ {\n            if orLeft[j].or != orLeft[j-1].or {\n                orLeft[idx] = orLeft[j]\n                idx++\n            }\n        }\n        orLeft = orLeft[:idx]\n\n        fmt.Println(i, x)\n        for k, p := range orLeft {\n            orVal := p.or\n            left := p.left\n            right := i\n            if k < len(orLeft)-1 {\n                right = orLeft[k+1].left - 1\n            }\n            // 对于左端点在 [left, right]，右端点为 i 的子数组，OR 值都是 orVal\n            fmt.Println(left, right, orVal)\n        }\n    }\n}\n\nfunc main() {\n    logTrick([]int{4, 2, 1, 5})\n}\n```\n\n注：下面的部分题目，可以用**滑动窗口+栈**做到更优的 $\\mathcal{O}(n)$ 时间复杂度，见 [原理讲解（方法二）](https://leetcode.cn/problems/find-subarray-with-bitwise-or-closest-to-k/solutions/2798206/li-yong-and-de-xing-zhi-pythonjavacgo-by-gg4d/)。"
+          "summary": "[LogTrick 入门教程](https://zhuanlan.zhihu.com/p/1933215367158830792)，包含原地写法，以及额外维护一个列表的写法。\n\n如果你不熟悉原地去重算法，可以看 [26. 删除有序数组中的重复项](https://leetcode.cn/problems/remove-duplicates-from-sorted-array/)，[我的题解](https://leetcode.cn/problems/remove-duplicates-from-sorted-array/solutions/2807162/gen-zhao-wo-guo-yi-bian-shi-li-2ni-jiu-m-rvyk/)。\n\n模板：\n\n```py [sol-Python3]\n# 对于每个右端点 i，计算所有子数组的或值，打印这些或值的分布范围（子数组左端点范围）\n# 时间复杂度 O(nlogU)，其中 U = max(nums)\ndef log_trick(nums: list[int]) -> None:\n    data = []  # (子数组或值，最小左端点)\n    for i, x in enumerate(nums):\n        # 计算右端点为 i 的子数组或值\n        for p in data:\n            p[0] |= x  # **根据题目修改**\n        # x 单独一个数作为子数组\n        data.append([x, i])\n\n        # 原地去重（相同或值只保留最左边的）\n        idx = 1\n        for j in range(1, len(data)):\n            if data[j][0] != data[j - 1][0]:\n                data[idx] = data[j]\n                idx += 1\n        del data[idx:]\n\n        print(i, x)\n        for k, (or_val, left) in enumerate(data):\n            right = data[k + 1][1] - 1 if k < len(data) - 1 else i\n            # 对于左端点在 [left, right]，右端点为 i 的子数组，或值都是 or_val\n            print(left, right, or_val)\n\nlog_trick([4, 2, 1, 5])\n```\n\n```java [sol-Java]\nclass Solution {\n    // 对于每个右端点 i，计算所有子数组的或值，打印这些或值的分布范围（子数组左端点范围）\n    // 时间复杂度 O(nlogU)，其中 U = max(nums)\n    public void logTrick(int[] nums) {\n        List<int[]> data = new ArrayList<>(); // (子数组或值，最小左端点)\n        for (int i = 0; i < nums.length; i++) {\n            int x = nums[i];\n            // 计算右端点为 i 的子数组或值\n            for (int[] p : data) {\n                p[0] |= x; // **根据题目修改**\n            }\n            // x 单独一个数作为子数组\n            data.add(new int[]{x, i});\n\n            // 原地去重（相同或值只保留最左边的）\n            int m = 1;\n            for (int j = 1; j < data.size(); j++) {\n                if (data.get(j)[0] != data.get(j - 1)[0]) {\n                    data.set(m++, data.get(j));\n                }\n            }\n            data.subList(m, data.size()).clear();\n\n            System.out.println(i + \" \" + x);\n            for (int k = 0; k < m; k++) {\n                int orVal = data.get(k)[0];\n                int left = data.get(k)[1];\n                int right = k < m - 1 ? data.get(k + 1)[1] - 1 : i;\n                // 对于左端点在 [left, right]，右端点为 i 的子数组，或值都是 orVal\n                System.out.println(left + \" \" + right + \" \" + orVal);\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        new Solution().logTrick(new int[]{4, 2, 1, 5});\n    }\n}\n```\n\n```cpp [sol-C++]\n// 对于每个右端点 i，计算所有子数组的或值，打印这些或值的分布范围（子数组左端点范围）\n// 时间复杂度 O(nlogU)，其中 U = max(nums)\nvoid log_trick(vector<int>& nums) {\n    vector<pair<int, int>> data; // (子数组或值，最小左端点)\n    for (int i = 0; i < nums.size(); i++) {\n        int x = nums[i];\n        // 计算右端点为 i 的子数组或值\n        for (auto& [or_val, _] : data) {\n            or_val |= x; // **根据题目修改**\n        }\n        // x 单独一个数作为子数组\n        data.emplace_back(x, i);\n\n        // 原地去重（相同或值只保留最左边的）\n        data.erase(ranges::unique(data, {}, &pair<int, int>::first).begin(), data.end());\n        // 也可以自定义比较函数\n        // data.erase(ranges::unique(data, [](auto& a, auto& b) { return a.first == b.first; }).begin(), data.end());\n\n        cout << i << \" \" << x << endl;\n        int m = data.size();\n        for (int k = 0; k < m; k++) {\n            auto [or_val, left] = data[k];\n            int right = k + 1 < m ? data[k + 1].second - 1 : i;\n            // 对于左端点在 [left, right]，右端点为 i 的子数组，或值都是 or_val\n            cout << left << \" \" << right << \" \" << or_val << endl;\n        }\n    }\n}\n\nint main() {\n    vector<int> nums = {4, 2, 1, 5};\n    log_trick(nums);\n    return 0;\n}\n```\n\n```go [sol-Go]\n// 对于每个右端点 i，计算所有子数组的或值，打印这些或值的分布范围（子数组左端点范围）\n// 时间复杂度 O(nlogU)，其中 U = max(nums)\nfunc logTrick(nums []int) {\n\ttype pair struct{ or, left int } // 子数组或值，最小左端点\n\tdata := []pair{}\n\tfor i, x := range nums {\n\t\t// 计算右端点为 i 的子数组或值\n\t\tfor j := range data {\n\t\t\tdata[j].or |= x // **根据题目修改**\n\t\t}\n\t\t// x 单独一个数作为子数组\n\t\tdata = append(data, pair{x, i})\n\n\t\t// 原地去重（相同或值只保留最左边的）\n\t\tdata = slices.CompactFunc(data, func(p, q pair) bool {\n\t\t\treturn p.or == q.or\n\t\t})\n\n\t\tfmt.Println(i, x)\n\t\tfor k, p := range data {\n\t\t\torVal := p.or\n\t\t\tleft := p.left\n\t\t\tright := i\n\t\t\tif k < len(data)-1 {\n\t\t\t\tright = data[k+1].left - 1\n\t\t\t}\n\t\t\t// 对于左端点在 [left, right]，右端点为 i 的子数组，或值都是 orVal\n\t\t\tfmt.Println(left, right, orVal)\n\t\t}\n\t}\n}\n\nfunc main() {\n\tlogTrick([]int{4, 2, 1, 5})\n}\n```\n\n注：下面的部分题目，可以用**滑动窗口+栈**做到更优的 $\\mathcal{O}(n)$ 时间复杂度，见 [原理讲解（方法二）](https://leetcode.cn/problems/find-subarray-with-bitwise-or-closest-to-k/solutions/2798206/li-yong-and-de-xing-zhi-pythonjavacgo-by-gg4d/)。"
         },
         {
           "id": "s3-2",
@@ -780,6 +814,14 @@
           "src": "https://leetcode.cn/problems/number-of-excellent-pairs/",
           "score": 2076,
           "isPremium": false
+        },
+        {
+          "id": "4100",
+          "title": "平衡异或路径的最小开销",
+          "slug": "minimum-cost-path-with-even-xor-parity",
+          "src": "https://leetcode.cn/problems/minimum-cost-path-with-even-xor-parity/",
+          "score": 2282,
+          "isPremium": false
         }
       ],
       "children": []
@@ -900,6 +942,14 @@
           "slug": "apply-operations-on-array-to-maximize-sum-of-squares",
           "src": "https://leetcode.cn/problems/apply-operations-on-array-to-maximize-sum-of-squares/",
           "score": 2301,
+          "isPremium": false
+        },
+        {
+          "id": "4059",
+          "title": "字典序最大的答案数组",
+          "slug": "lexicographically-largest-power-array",
+          "src": "https://leetcode.cn/problems/lexicographically-largest-power-array/",
+          "score": 2322,
           "isPremium": false
         },
         {
